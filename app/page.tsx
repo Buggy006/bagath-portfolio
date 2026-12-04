@@ -1,9 +1,3 @@
-<<<<<<< HEAD
-import { SiteShell } from "@/components/site-shell";
-
-export default function Home() {
-  return <SiteShell />;
-=======
 import type { Metadata } from 'next'
 import { Hero } from '@/components/sections/Hero'
 import { Introduction } from '@/components/sections/Introduction'
@@ -30,5 +24,4 @@ export default function HomePage() {
       <ContactCTA />
     </>
   )
->>>>>>> f5fc10a (Rebuild portfolio as a Cloud/Data/AI engineering site)
 }
