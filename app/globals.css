@@ -3,21 +3,6 @@
 @tailwind utilities;
 
 @layer base {
-<<<<<<< HEAD
-  /* Persona accent tokens (RGB triplets for Tailwind alpha support).
-     Engineer (default): blue-600 / blue-700 / blue-100
-     Athlete:            amber-700 / amber-800 / amber-100 */
-  :root {
-    --accent: 37 99 235;
-    --accent-strong: 29 78 216;
-    --accent-soft: 219 234 254;
-  }
-
-  :root[data-persona="athlete"] {
-    --accent: 180 83 9;
-    --accent-strong: 146 64 14;
-    --accent-soft: 254 243 199;
-=======
   :root {
     --ink: #090909;
     --bone: #f2f0eb;
@@ -28,7 +13,6 @@
 
   * {
     border-color: theme('colors.hairline');
->>>>>>> f5fc10a (Rebuild portfolio as a Cloud/Data/AI engineering site)
   }
 
   /*
@@ -39,9 +23,6 @@
    * better accessibility behaviour.
    */
   html {
-<<<<<<< HEAD
-    scroll-behavior: smooth;
-<<<<<<< HEAD
     -webkit-font-smoothing: antialiased;
   }
 
@@ -236,11 +217,9 @@
     }
   }
 }
-=======
-=======
->>>>>>> 554a613 (perf(motion): unify timing, fix route scrolling, make reveals progressive)
+/* Removed merge conflict markers */
     -webkit-text-size-adjust: 100%;
-  }
+  
 
   /* Keep anchor targets clear of the fixed header. */
   :target {
@@ -297,7 +276,7 @@
       transition-duration: 0.01ms !important;
     }
   }
-}
+
 
 @layer components {
   /* Page shell: one consistent horizontal rhythm across every route. */
@@ -340,4 +319,4 @@
     @apply origin-left scale-x-100;
   }
 }
->>>>>>> f5fc10a (Rebuild portfolio as a Cloud/Data/AI engineering site)
+
