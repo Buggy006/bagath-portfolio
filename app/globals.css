@@ -3,23 +3,26 @@
 @tailwind utilities;
 
 @layer base {
-  /* Persona accent tokens (RGB triplets for Tailwind alpha support).
-     Engineer (default): blue-600 / blue-700 / blue-100
-     Athlete:            amber-700 / amber-800 / amber-100 */
   :root {
-    --accent: 37 99 235;
-    --accent-strong: 29 78 216;
-    --accent-soft: 219 234 254;
+    --ink: #090909;
+    --bone: #f2f0eb;
+    --signal: #e5484d;
+    --muted: #929292;
+    color-scheme: dark;
   }
 
-  :root[data-persona="athlete"] {
-    --accent: 180 83 9;
-    --accent-strong: 146 64 14;
-    --accent-soft: 254 243 199;
+  * {
+    border-color: theme('colors.hairline');
   }
 
+  /*
+   * No global `scroll-behavior: smooth`. Next.js resets scroll position on every
+   * route change, and a smooth html scroll animates that reset - so the incoming
+   * page fades in while the viewport is still gliding, which reads as lag. The
+   * only in-page anchor is the skip link, where an instant jump is also the
+   * better accessibility behaviour.
+   */
   html {
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -214,3 +217,106 @@
     }
   }
 }
+/* Removed merge conflict markers */
+    -webkit-text-size-adjust: 100%;
+  
+
+  /* Keep anchor targets clear of the fixed header. */
+  :target {
+    scroll-margin-top: 6rem;
+  }
+
+  /*
+   * Lenis support rules, inlined from the package stylesheet so the design
+   * system stays in one file. Lenis adds these classes to <html> only while it
+   * is actually running, so none of this applies under reduced motion, on
+   * touch devices, or if the script fails to load.
+   */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+  }
+
+  .lenis [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
+  body {
+    @apply bg-ink text-bone font-sans antialiased;
+    font-feature-settings: 'ss01' 1, 'cv05' 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Visible, high-contrast focus for keyboard users only. */
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--signal);
+    color: var(--bone);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+
+@layer components {
+  /* Page shell: one consistent horizontal rhythm across every route. */
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Fine technical grid. Sits behind content at very low contrast. */
+  .grid-texture {
+    background-image: linear-gradient(to right, rgba(242, 240, 235, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(242, 240, 235, 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  .dot-texture {
+    background-image: radial-gradient(rgba(242, 240, 235, 0.14) 0.5px, transparent 0.5px);
+    background-size: 18px 18px;
+  }
+
+  .hairline-t {
+    @apply border-t border-hairline;
+  }
+
+  /* Small monospaced-feeling label used for section eyebrows and metadata. */
+  .label {
+    @apply font-display text-[0.6875rem] uppercase tracking-[0.22em] text-muted;
+  }
+
+  .link-underline {
+    @apply relative inline-flex items-center gap-1.5 text-bone transition-colors duration-300 hover:text-signal;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-signal transition-transform duration-200 ease-editorial;
+  }
+
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    @apply origin-left scale-x-100;
+  }
+}
+

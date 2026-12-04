@@ -1,9 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Static export — the site is served from S3 behind CloudFront (see infra/)
-  output: 'export',
-  trailingSlash: true,
-  images: { unoptimized: true },
-};
+  reactStrictMode: true,
+  poweredByHeader: false,
+  images: { formats: ['image/avif', 'image/webp'] },
+}
 
-export default nextConfig;
+export default nextConfig
